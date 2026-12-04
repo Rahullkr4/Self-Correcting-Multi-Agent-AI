@@ -3,12 +3,25 @@
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![LangGraph](https://img.shields.io/badge/LangGraph-Agentic_AI-1C3C3C?style=for-the-badge)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![DigitalOcean](https://img.shields.io/badge/DigitalOcean-0080FF?style=for-the-badge&logo=digitalocean&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq-LLM_Inference-F55036?style=for-the-badge)
+![Render](https://img.shields.io/badge/Render-Cloud_Deployment-46E3B7?style=for-the-badge&logo=render)
 ![License](https://img.shields.io/badge/License-Apache_2.0-orange?style=for-the-badge)
 
 An intelligent multi-agent AI system that generates, evaluates,
 and iteratively refines LLM responses through automated feedback
-loops using LangGraph, FastAPI, and DigitalOcean Serverless Inference.
+loops using LangGraph, FastAPI, and Groq LLM inference.
+
+---
+
+## 🚀 Live Demo
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_Application-46E3B7?style=for-the-badge&logo=render)](https://self-correcting-multi-agent-ai.onrender.com)
+
+🔗 **Application URL:**
+https://self-correcting-multi-agent-ai.onrender.com
+
+> The application is hosted on Render's free instance.
+> Initial loading may take a minute or longer after inactivity.
 
 ---
 
@@ -27,17 +40,40 @@ workflow automation.
 
 ---
 
+## 📸 Application Screenshots
+
+### 🖥️ Multi-Agent AI Interface
+
+![Application Interface](./-%20application.webp.png)
+
+The interactive interface allows users to submit a topic
+and observe the execution of the Writer, Reviewer, and
+Reviser agents.
+
+### ☁️ Successful Cloud Deployment
+
+![Render Deployment](./deployment.webp.png)
+
+The FastAPI application has been deployed on Render
+and is accessible through a public web URL.
+
+---
+
 ## 🏗️ System Architecture
 
 ```mermaid
 flowchart TD
-    A[User Input] --> B[Writer Agent]
-    B --> C[Reviewer Agent]
-    C --> D{Quality Check}
-    D -->|PASS| E[Final Response]
-    D -->|REVISE| F[Reviser Agent]
-    F --> C
-    D -->|Revision Limit Reached| E
+    A[User Input] --> B[FastAPI Backend]
+    B --> C[LangGraph Workflow]
+    C --> D[Writer Agent]
+    D --> E[Reviewer Agent]
+    E --> F{Quality Check}
+    F -->|PASS| G[Final Response]
+    F -->|REVISE| H[Reviser Agent]
+    H --> E
+    F -->|Revision Limit Reached| G
+    G --> I[Web Interface]
+    C -.-> J[Groq LLM API]
 ```
 
 ---
@@ -62,13 +98,15 @@ criteria or reaches the configured maximum revision limit.
 - Self-correcting AI feedback loops
 - Conditional routing using LangGraph
 - Structured LLM response evaluation
-- DigitalOcean Serverless Inference integration
+- Groq LLM inference integration
+- OpenAI-compatible API integration
 - Pydantic-based output validation
 - Configurable revision limits
 - Interactive browser-based interface
 - REST API and command-line support
 - Workflow execution trace
 - Environment-based configuration
+- Cloud deployment using Render
 
 ---
 
@@ -79,12 +117,14 @@ criteria or reaches the configured maximum revision limit.
 | Programming Language | Python |
 | Generative AI | Large Language Models (LLMs) |
 | Agentic AI Framework | LangGraph |
-| LLM Inference | DigitalOcean Serverless Inference |
+| LLM Inference | Groq |
+| LLM Model | OpenAI GPT-OSS 20B |
 | Backend Framework | FastAPI |
 | API Integration | REST APIs, OpenAI-compatible API |
 | Data Validation | Pydantic |
 | Frontend | HTML, CSS, JavaScript |
 | Environment Management | Python-dotenv |
+| Cloud Deployment | Render |
 | Version Control | Git, GitHub |
 
 ---
@@ -94,18 +134,20 @@ criteria or reaches the configured maximum revision limit.
 ```text
 Self-Correcting-Multi-Agent-AI/
 │
-├── app.py                  # FastAPI application
-├── backend.py              # Multi-agent workflow
-├── requirements.txt        # Project dependencies
-├── README.md               # Project documentation
-├── LICENSE                 # Apache 2.0 License
+├── app.py                    # FastAPI application
+├── backend.py                # Multi-agent workflow
+├── requirements.txt          # Project dependencies
+├── README.md                 # Project documentation
+├── LICENSE                   # Apache 2.0 License
+├── - application.webp.png   # Application screenshot
+├── deployment.webp.png       # Deployment screenshot
 │
 ├── templates/
-│   └── index.html          # Web interface
+│   └── index.html            # Web interface
 │
 └── static/
-    ├── app.js              # Frontend functionality
-    └── style.css           # UI styling
+    ├── app.js                # Frontend functionality
+    └── style.css             # UI styling
 ```
 
 ---
@@ -116,8 +158,8 @@ Self-Correcting-Multi-Agent-AI/
 
 - Python 3.11 or higher
 - Git
-- DigitalOcean Model Access Key
-- Access to DigitalOcean Serverless Inference
+- Groq API Key
+- Internet connection
 
 ### 1️⃣ Clone the Repository
 
@@ -156,11 +198,18 @@ pip install -r requirements.txt
 Create a `.env` file in the project root directory.
 
 ```env
-MODEL_ACCESS_KEY=your_digitalocean_access_key
-DO_INFERENCE_BASE_URL=https://inference.do-ai.run/v1
-DO_MODEL=kimi-k3
+MODEL_ACCESS_KEY=your_groq_api_key
+DO_INFERENCE_BASE_URL=https://api.groq.com/openai/v1
+DO_MODEL=openai/gpt-oss-20b
 MAX_REVISIONS=3
 ```
+
+Generate your API key from:
+
+https://console.groq.com/keys
+
+The original DigitalOcean environment variable names are retained
+for compatibility with the existing backend configuration.
 
 Never expose or commit your API credentials.
 
@@ -234,13 +283,55 @@ between the specialized AI agents.
   "final_answer": "Generated and refined AI response...",
   "final_decision": "PASS",
   "revision_count": 1,
-  "provider": "DigitalOcean Serverless Inference",
   "max_revisions": 3
 }
 ```
 
 The actual API response also includes workflow events
 and model configuration metadata.
+
+---
+
+## 💬 Example Queries
+
+- What is Agentic AI?
+- Explain Retrieval-Augmented Generation.
+- How does a database index work?
+- Explain machine learning to a beginner.
+- What is the difference between AI and Generative AI?
+- Explain recursion in Python.
+- How do multi-agent AI systems work?
+
+---
+
+## ☁️ Cloud Deployment
+
+The application is deployed using Render.
+
+### Deployment Configuration
+
+| Configuration | Value |
+|---|---|
+| Hosting Platform | Render |
+| Runtime | Python 3 |
+| Branch | main |
+| Build Command | `pip install -r requirements.txt` |
+| Start Command | `python app.py` |
+| Instance Type | Free |
+| LLM Provider | Groq |
+| Model | `openai/gpt-oss-20b` |
+
+### Deployment Steps
+
+1. Connect the GitHub repository to Render.
+2. Create a Python Web Service.
+3. Configure the build and start commands.
+4. Add the required environment variables.
+5. Deploy the application.
+6. Access the generated public URL.
+
+The free hosting instance may become inactive when not in use.
+Groq API usage is subject to provider rate limits.
 
 ---
 
@@ -267,6 +358,8 @@ This portfolio project focuses on understanding:
 - Conditional routing and feedback loops
 - Structured LLM outputs
 - API integration and backend development
+- Cloud deployment
+- Environment variable management
 - Intelligent workflow automation
 
 ---
@@ -278,17 +371,25 @@ This portfolio project focuses on understanding:
 - Persistent conversation memory
 - Advanced response evaluation metrics
 - Improved user interface
-- Authentication and rate limiting
-- Cloud deployment and monitoring
+- User authentication
+- Rate limiting
+- Conversation history
+- Performance monitoring
+- Automated testing
+
+These are proposed enhancements, not existing features.
 
 ---
 
 ## 🔐 Security
 
-- API credentials should be stored in environment variables.
+- Store API credentials in environment variables.
 - Never commit the `.env` file to GitHub.
-- Rotate any accidentally exposed API keys.
-- Add authentication and rate limiting before public deployment.
+- Rotate accidentally exposed API keys.
+- Protect sensitive configuration information.
+- Add authentication and rate limiting before unrestricted
+  public use.
+- Monitor API usage and provider rate limits.
 
 ---
 
@@ -297,10 +398,19 @@ This portfolio project focuses on understanding:
 This is a tutorial-based portfolio learning project adapted from
 [DSwithBappy's original repository](https://github.com/entbappy/Self-Correcting-Multi-Agent-System-with-DigitalOcean).
 
-The application code is reproduced under the Apache License 2.0,
-with documentation customized for this learning portfolio.
+The original application code is reproduced under the
+Apache License 2.0.
 
-Local execution and deployment have not yet been verified.
+The portfolio documentation and deployment configuration
+have been customized, including Groq inference configuration
+and cloud hosting on Render.
+
+The original application interface may still display
+DigitalOcean branding.
+
+Cloud deployment has been completed, and an initial application
+execution is shown in the screenshots. Comprehensive workflow
+testing has not yet been completed.
 
 ---
 
@@ -327,8 +437,10 @@ Agentic AI, intelligent automation, and data-driven technologies.
 - Agentic AI & Multi-Agent Systems
 - Large Language Models (LLMs)
 - Retrieval-Augmented Generation (RAG)
+- LangChain & LangGraph
 - Python & SQL
 - Data Analytics & Data Engineering
+- Cloud Deployment
 - Intelligent Automation
 
 I am currently focused on strengthening my technical skills,
