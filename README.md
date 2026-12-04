@@ -307,3 +307,21 @@ command and that the service listens on `0.0.0.0`.
 
 This project is distributed under the Apache License 2.0. See [LICENSE](LICENSE)
 for the complete text.
+
+## 🌟 About
+
+Hi there! I'm **Rahul Kumar**, an aspiring AI Engineer, Data Analyst, and Data Engineer with a passion for Artificial Intelligence, Generative AI, and data-driven technologies.
+
+I enjoy exploring Python, SQL, LangChain, LangGraph, Large Language Models (LLMs), and Retrieval-Augmented Generation (RAG) to understand intelligent systems and solve real-world problems.
+
+This project reflects my commitment to continuous learning and exploring modern AI technologies, intelligent automation, and industry best practices.
+
+I'm currently focused on strengthening my technical skills, building practical portfolio projects, and preparing for opportunities in Artificial Intelligence, Generative AI, and Data Engineering.
+
+### 🔗 Connect With Me
+
+- **GitHub:** [Rahullkr4](https://github.com/Rahullkr4)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
