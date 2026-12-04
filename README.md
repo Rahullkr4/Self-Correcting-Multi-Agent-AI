@@ -1,327 +1,355 @@
-# Self-Correcting Multi-Agent AI
+# 🤖 Self-Correcting Multi-Agent AI
 
-**Portfolio learning project | Rahul Kumar Lohra**
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-Agentic_AI-1C3C3C?style=for-the-badge)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![DigitalOcean](https://img.shields.io/badge/DigitalOcean-0080FF?style=for-the-badge&logo=digitalocean&logoColor=white)
+![License](https://img.shields.io/badge/License-Apache_2.0-orange?style=for-the-badge)
 
-Exploring agent orchestration, structured LLM evaluation, and iterative response refinement using Python, LangGraph and FastAPI.
+An intelligent multi-agent AI system that generates, evaluates,
+and iteratively refines LLM responses through automated feedback
+loops using LangGraph, FastAPI, and DigitalOcean Serverless Inference.
 
-Based on the [original tutorial by entbappy (DSwithBappy)](https://github.com/entbappy/Self-Correcting-Multi-Agent-System-with-DigitalOcean). Application code reproduced under Apache-2.0; this README has been modified for the portfolio. Local execution has not yet been verified.
+---
 
-A small, runnable demonstration of a self-correcting AI workflow. The app uses
-LangGraph to coordinate three agents backed by DigitalOcean Serverless
-Inference:
+## 📌 Project Overview
 
-```text
-Topic -> Writer -> Reviewer -- PASS ------> Final answer
-										|
-										REVISE
-										|
-										v
-									Reviser -> Reviewer
+Traditional LLM applications generate responses in a single step,
+which may result in incomplete or inconsistent outputs.
+
+This project explores a self-correcting multi-agent architecture
+where specialized AI agents collaborate to generate, evaluate,
+and improve responses based on predefined quality criteria.
+
+The system demonstrates Agentic AI, multi-agent orchestration,
+conditional routing, structured LLM evaluation, and intelligent
+workflow automation.
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[User Input] --> B[Writer Agent]
+    B --> C[Reviewer Agent]
+    C --> D{Quality Check}
+    D -->|PASS| E[Final Response]
+    D -->|REVISE| F[Reviser Agent]
+    F --> C
+    D -->|Revision Limit Reached| E
 ```
 
-The Writer creates a beginner-friendly explanation. The Reviewer checks it
-against explicit quality rules and returns structured `PASS` or `REVISE`
-feedback. The Reviser improves rejected drafts until the Reviewer accepts one
-or the revision limit is reached. The browser UI displays the complete
-execution trace.
+---
 
-## Features
+## 🧠 Multi-Agent Workflow
 
-- FastAPI web application with a simple browser interface.
-- LangGraph state machine for the Writer, Reviewer, and Reviser loop.
-- DigitalOcean Serverless Inference through its OpenAI-compatible endpoint.
-- Optional DigitalOcean Inference Router support.
-- Separate model configuration for each agent.
-- Strict Pydantic validation of reviewer decisions.
-- JSON API and command-line demo entry points.
-- Lazy model initialization, allowing the web server to start before a key is
-	configured.
+| Agent | Responsibility |
+|---|---|
+| ✍️ Writer Agent | Generates the initial response |
+| 🔍 Reviewer Agent | Evaluates response quality and provides feedback |
+| 🔄 Reviser Agent | Refines the response based on reviewer feedback |
 
-## Project structure
+The workflow continues until the response satisfies the review
+criteria or reaches the configured maximum revision limit.
+
+---
+
+## ✨ Key Features
+
+- Multi-agent collaboration and orchestration
+- Automated response generation and refinement
+- Self-correcting AI feedback loops
+- Conditional routing using LangGraph
+- Structured LLM response evaluation
+- DigitalOcean Serverless Inference integration
+- Pydantic-based output validation
+- Configurable revision limits
+- Interactive browser-based interface
+- REST API and command-line support
+- Workflow execution trace
+- Environment-based configuration
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Generative AI | Large Language Models (LLMs) |
+| Agentic AI Framework | LangGraph |
+| LLM Inference | DigitalOcean Serverless Inference |
+| Backend Framework | FastAPI |
+| API Integration | REST APIs, OpenAI-compatible API |
+| Data Validation | Pydantic |
+| Frontend | HTML, CSS, JavaScript |
+| Environment Management | Python-dotenv |
+| Version Control | Git, GitHub |
+
+---
+
+## 📂 Project Structure
 
 ```text
-.
-├── app.py                 # FastAPI application and HTTP routes
-├── backend.py             # LangGraph workflow and inference configuration
-├── requirements.txt       # Python dependencies
-├── templates/index.html   # Web UI markup
+Self-Correcting-Multi-Agent-AI/
+│
+├── app.py                  # FastAPI application
+├── backend.py              # Multi-agent workflow
+├── requirements.txt        # Project dependencies
+├── README.md               # Project documentation
+├── LICENSE                 # Apache 2.0 License
+│
+├── templates/
+│   └── index.html          # Web interface
+│
 └── static/
-		├── app.js             # UI behavior and API calls
-		└── style.css          # UI styling
+    ├── app.js              # Frontend functionality
+    └── style.css           # UI styling
 ```
 
-## Requirements
+---
 
-- Python 3.11 or newer
-- A DigitalOcean Model Access Key
+## ⚙️ Installation & Setup
+
+### Prerequisites
+
+- Python 3.11 or higher
+- Git
+- DigitalOcean Model Access Key
 - Access to DigitalOcean Serverless Inference
 
-## Installation
-
-### Conda
+### 1️⃣ Clone the Repository
 
 ```bash
-conda create -n loop-agent python=3.11 -y
-conda activate loop-agent
-python -m pip install -r requirements.txt
+git clone https://github.com/Rahullkr4/Self-Correcting-Multi-Agent-AI.git
+
+cd Self-Correcting-Multi-Agent-AI
 ```
 
-### Virtual environment
+### 2️⃣ Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it with the command for your shell:
+For Windows:
 
 ```powershell
-# Windows PowerShell
 .\.venv\Scripts\Activate.ps1
 ```
 
+For macOS/Linux:
+
 ```bash
-# macOS/Linux
 source .venv/bin/activate
 ```
 
-Then install the dependencies:
+### 3️⃣ Install Dependencies
 
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-## Configuration
+### 4️⃣ Configure Environment Variables
 
-Create a `.env` file in the project root. Never commit this file or expose the
-access key in source control, browser code, screenshots, or logs.
+Create a `.env` file in the project root directory.
 
-```dotenv
-MODEL_ACCESS_KEY=replace_with_your_digitalocean_model_access_key
+```env
+MODEL_ACCESS_KEY=your_digitalocean_access_key
 DO_INFERENCE_BASE_URL=https://inference.do-ai.run/v1
 DO_MODEL=kimi-k3
 MAX_REVISIONS=3
 ```
 
-The application loads `.env` automatically through `python-dotenv`.
+Never expose or commit your API credentials.
 
-### Environment variables
-
-| Variable | Required | Default | Description |
-| --- | --- | --- | --- |
-| `MODEL_ACCESS_KEY` | Yes for runs | Empty | DigitalOcean Model Access Key. |
-| `DO_INFERENCE_BASE_URL` | No | `https://inference.do-ai.run/v1` | OpenAI-compatible inference endpoint. |
-| `DO_MODEL` | No | `kimi-k3` | Fallback model used by all agents. |
-| `DO_WRITER_MODEL` | No | `DO_MODEL` | Direct model for the Writer. |
-| `DO_REVIEWER_MODEL` | No | `DO_MODEL` | Direct model for the Reviewer. |
-| `DO_REVISER_MODEL` | No | `DO_MODEL` | Direct model for the Reviser. |
-| `DO_INFERENCE_ROUTER` | No | Empty | Router name. When set, all agents use `router:<name>`. |
-| `MAX_REVISIONS` | No | `3` | Maximum number of Reviser passes before returning the latest draft. |
-
-To configure different direct models, for example:
-
-```dotenv
-DO_WRITER_MODEL=kimi-k3
-DO_REVIEWER_MODEL=kimi-k3
-DO_REVISER_MODEL=kimi-k3
-```
-
-When `DO_INFERENCE_ROUTER` is set, the direct model names are replaced by the
-router model identifier for all three agents. The agents remain distinct
-through their system prompts.
-
-## Run the web application
-
-From the project root:
+### 5️⃣ Run the Application
 
 ```bash
 python app.py
 ```
 
-Open <http://localhost:8000> in a browser. The server uses the `PORT`
-environment variable when it is set, which is useful for managed hosting:
+Open the application in your browser:
 
-```powershell
-$env:PORT = "8080"
-python app.py
+```text
+http://localhost:8000
 ```
 
-The page lets you submit a topic, then shows every Writer draft, Reviewer
-decision, and Reviser pass. Good example topics include:
-
-- `Explain recursion in programming`
-- `What is retrieval-augmented generation?`
-- `How does a database index work?`
-
-## Run the command-line demo
-
-The workflow can also be run without the browser:
+Alternatively, run the command-line version:
 
 ```bash
 python backend.py
 ```
 
-Enter a topic when prompted. If no topic is entered, the demo uses
-`What is an AI agent?`.
+---
 
-## API reference
+## 🔄 How It Works
 
-### `GET /`
+1. The user submits a topic through the web interface.
+2. The Writer Agent generates an initial response.
+3. The Reviewer Agent evaluates the generated content.
+4. If the response passes the quality check, it is returned.
+5. Otherwise, the Reviser Agent improves the response.
+6. The revised response is evaluated again.
+7. The workflow terminates when the response passes or
+   the maximum revision limit is reached.
 
-Returns the HTML application.
+### Workflow State
 
-### `GET /api/config`
+The LangGraph workflow maintains the following state:
 
-Returns non-secret runtime information, including the provider, endpoint,
-selected models or router, and revision limit. The access key is never
-returned.
+- Topic
+- Draft
+- Feedback
+- Decision
+- Revision Count
 
-### `POST /api/run`
-
-Runs the workflow for a topic.
-
-Request:
-
-```json
-{
-	"topic": "What is an AI agent?"
-}
-```
-
-The topic must contain 2 to 300 characters after trimming. A successful
-response contains:
-
-```json
-{
-	"topic": "What is an AI agent?",
-	"events": [
-		{
-			"agent": "writer",
-			"draft": "...",
-			"decision": "",
-			"feedback": "",
-			"revision_count": 0,
-			"provider": "DigitalOcean Serverless Inference",
-			"model": "kimi-k3"
-		}
-	],
-	"final_answer": "...",
-	"final_decision": "PASS",
-	"revision_count": 1,
-	"provider": "DigitalOcean Serverless Inference",
-	"endpoint": "https://inference.do-ai.run/v1",
-	"router_enabled": false,
-	"router": null,
-	"writer_model": "kimi-k3",
-	"reviewer_model": "kimi-k3",
-	"reviser_model": "kimi-k3",
-	"max_revisions": 3
-}
-```
-
-Validation failures return HTTP `422`. Empty input is rejected with HTTP
-`400`; workflow or inference failures return HTTP `500` with a diagnostic
-message.
-
-## Deploy to DigitalOcean App Platform
-
-1. Push the project to a Git repository.
-2. Create an App Platform app from that repository.
-3. Use Python as the service type and set the build command to:
-
-	 ```bash
-	 pip install -r requirements.txt
-	 ```
-
-4. Set the run command to:
-
-	 ```bash
-	 python app.py
-	 ```
-
-5. Add `MODEL_ACCESS_KEY` as an encrypted App Platform environment variable.
-6. Add any optional model, router, or `MAX_REVISIONS` variables.
-7. Deploy and open the generated app URL.
-
-`app.py` binds Uvicorn to `0.0.0.0` and reads the platform-provided `PORT`.
-Do not hard-code a production port or place the access key in the repository.
-
-## How the workflow works
-
-`backend.py` maintains this state:
-
-```text
-topic
-draft
-feedback
-decision
-revision_count
-```
-
-The graph starts at `writer`, always moves to `reviewer`, and then branches:
-
-- `PASS`: finish and return the current draft.
-- `REVISE`: call `reviser`, increment `revision_count`, and review again.
-- Revision limit reached: finish with the latest draft even if the last review
-	requested another change.
-
-The Writer is instructed to produce 120 to 160 words, one everyday analogy,
-and one tiny example. The Reviewer checks beginner clarity, the analogy, the
-example, and topic focus. Reviewer output is parsed and validated as:
-
-```json
-{"decision":"PASS|REVISE","feedback":"..."}
-```
-
-## Troubleshooting
-
-### `MODEL_ACCESS_KEY is missing`
-
-Check that `.env` is in the same directory as `backend.py`, that the variable
-name is spelled exactly as shown, and that the process was restarted after
-changing it. On App Platform, add it as an environment variable instead of a
-local file.
-
-### Inference requests time out or fail
-
-Confirm the endpoint, model name, and DigitalOcean account permissions. The
-client uses a 90-second request timeout and retries failed requests twice.
-
-### The browser cannot connect
-
-Confirm that the process is running, that you opened the correct port, and
-that the port is not already in use. For hosted deployments, verify the run
-command and that the service listens on `0.0.0.0`.
-
-## Security notes
-
-- Treat `MODEL_ACCESS_KEY` as a password.
-- Rotate any key that has been exposed or committed.
-- Keep credentials in `.env` locally or encrypted platform environment
-	variables in production.
-- The `/api/config` and workflow responses intentionally contain model and
-	endpoint metadata but never the access key.
-- This demo does not provide authentication or per-user rate limiting. Add
-	those controls before exposing it to an untrusted public audience.
-
-## License
-
-This project is distributed under the Apache License 2.0. See [LICENSE](LICENSE)
-for the complete text.
-
-## 🌟 About
-
-Hi there! I'm **Rahul Kumar**, an aspiring AI Engineer, Data Analyst, and Data Engineer with a passion for Artificial Intelligence, Generative AI, and data-driven technologies.
-
-I enjoy exploring Python, SQL, LangChain, LangGraph, Large Language Models (LLMs), and Retrieval-Augmented Generation (RAG) to understand intelligent systems and solve real-world problems.
-
-This project reflects my commitment to continuous learning and exploring modern AI technologies, intelligent automation, and industry best practices.
-
-I'm currently focused on strengthening my technical skills, building practical portfolio projects, and preparing for opportunities in Artificial Intelligence, Generative AI, and Data Engineering.
-
-### 🔗 Connect With Me
-
-- **GitHub:** [Rahullkr4](https://github.com/Rahullkr4)
+This shared state enables communication and coordination
+between the specialized AI agents.
 
 ---
 
-⭐ If you find this project useful, consider giving it a star!
+## 🔌 API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Opens the web interface |
+| GET | `/api/config` | Returns runtime configuration |
+| POST | `/api/run` | Executes the multi-agent workflow |
+
+### Example API Request
+
+```json
+{
+  "topic": "What is Agentic AI?"
+}
+```
+
+### Illustrative API Response
+
+```json
+{
+  "topic": "What is Agentic AI?",
+  "final_answer": "Generated and refined AI response...",
+  "final_decision": "PASS",
+  "revision_count": 1,
+  "provider": "DigitalOcean Serverless Inference",
+  "max_revisions": 3
+}
+```
+
+The actual API response also includes workflow events
+and model configuration metadata.
+
+---
+
+## 💡 Potential Applications
+
+- AI-powered content generation
+- Automated response quality improvement
+- Educational AI assistants
+- Intelligent document refinement
+- LLM-based workflow automation
+- Multi-agent decision-support systems
+- Automated knowledge assistants
+
+---
+
+## 📚 Learning Objectives
+
+This portfolio project focuses on understanding:
+
+- Generative AI and Large Language Models
+- Agentic AI and Multi-Agent Systems
+- Prompt Engineering
+- LangGraph workflow orchestration
+- Conditional routing and feedback loops
+- Structured LLM outputs
+- API integration and backend development
+- Intelligent workflow automation
+
+---
+
+## 🚀 Future Enhancements
+
+- Retrieval-Augmented Generation (RAG) integration
+- Support for additional LLM providers
+- Persistent conversation memory
+- Advanced response evaluation metrics
+- Improved user interface
+- Authentication and rate limiting
+- Cloud deployment and monitoring
+
+---
+
+## 🔐 Security
+
+- API credentials should be stored in environment variables.
+- Never commit the `.env` file to GitHub.
+- Rotate any accidentally exposed API keys.
+- Add authentication and rate limiting before public deployment.
+
+---
+
+## 📖 Project Attribution
+
+This is a tutorial-based portfolio learning project adapted from
+[DSwithBappy's original repository](https://github.com/entbappy/Self-Correcting-Multi-Agent-System-with-DigitalOcean).
+
+The application code is reproduced under the Apache License 2.0,
+with documentation customized for this learning portfolio.
+
+Local execution and deployment have not yet been verified.
+
+---
+
+## 📄 License
+
+This project is licensed under the Apache License 2.0.
+
+See the [LICENSE](LICENSE) file for more information.
+
+---
+
+## 👨‍💻 About Me
+
+Hi there! I'm **Rahul Kumar Lohra**, a Production Engineering
+undergraduate at the **National Institute of Technology, Agartala**,
+and an aspiring AI Engineer, Data Analyst, and Data Engineer.
+
+I am passionate about Artificial Intelligence, Generative AI,
+Agentic AI, intelligent automation, and data-driven technologies.
+
+### 💻 Technical Interests
+
+- Artificial Intelligence & Generative AI
+- Agentic AI & Multi-Agent Systems
+- Large Language Models (LLMs)
+- Retrieval-Augmented Generation (RAG)
+- Python & SQL
+- Data Analytics & Data Engineering
+- Intelligent Automation
+
+I am currently focused on strengthening my technical skills,
+exploring modern AI technologies, and building practical
+portfolio projects.
+
+### 🔗 Connect With Me
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Rahullkr4)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rahul-kumar-103bb62a7/)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/rahul_kr_3/)
+
+---
+
+<div align="center">
+
+### ⭐ Support This Project
+
+If you find this project interesting or useful, consider giving
+it a star on GitHub!
+
+**Keep Learning | Keep Building | Keep Innovating**
+
+</div>
