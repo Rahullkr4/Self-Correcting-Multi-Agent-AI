@@ -42,7 +42,11 @@ workflow automation.
 
 ## 📸 Application Screenshots
 
-### 🖥️ Multi-Agent AI Interface
+### 🖥️ Refine — Research Workspace
+
+[![Refine website preview](./Screenshot_9-12-2026_224542_self-correcting-multi-agent-ai.onrender.com.jpeg)](https://self-correcting-multi-agent-ai.onrender.com)
+
+### Multi-Agent AI Interface
 
 ![Application Interface](./-%20application.webp.png)
 
